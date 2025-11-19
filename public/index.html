@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Boy or Girl? Gender Reveal!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-content">
+                <h1 class="title">
+                    <span class="boy-text">Boy</span>
+                    <span class="or-text">or</span>
+                    <span class="girl-text">Girl</span>
+                    <span class="question">?</span>
+                </h1>
+                <p class="subtitle">Help us guess! Cast your vote and suggest names! 💙💗</p>
+            </div>
+            <div class="decorations">
+                <div class="balloon balloon-blue">🎈</div>
+                <div class="balloon balloon-pink">🎈</div>
+                <div class="confetti">✨</div>
+            </div>
+        </header>
+
+        <!-- Voting Form -->
+        <section class="voting-section" id="votingSection">
+            <form id="voteForm" class="vote-form">
+                <div class="form-group">
+                    <label for="guestName">Your Name</label>
+                    <input type="text" id="guestName" name="guestName" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>What's your guess?</label>
+                    <div class="vote-options">
+                        <div class="vote-card boy-card" data-vote="boy">
+                            <div class="vote-icon">👶🏻</div>
+                            <div class="vote-label">It's a Boy!</div>
+                            <div class="vote-emoji">💙</div>
+                        </div>
+                        <div class="vote-card girl-card" data-vote="girl">
+                            <div class="vote-icon">👶🏻</div>
+                            <div class="vote-label">It's a Girl!</div>
+                            <div class="vote-emoji">💗</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="voteChoice" name="vote" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nameSuggestions">Name Suggestions (Optional)</label>
+                    <textarea id="nameSuggestions" name="nameSuggestions" 
+                              placeholder="Suggest some cute names! (one per line)" 
+                              rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span>Submit Your Vote</span>
+                    <span class="btn-icon">🎉</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <h2 class="results-title">Current Results</h2>
+            <div class="stats-container">
+                <div class="stat-card boy-stat">
+                    <div class="stat-icon">💙</div>
+                    <div class="stat-number" id="boyCount">0</div>
+                    <div class="stat-label">Boy Votes</div>
+                </div>
+                <div class="stat-card girl-stat">
+                    <div class="stat-icon">💗</div>
+                    <div class="stat-number" id="girlCount">0</div>
+                    <div class="stat-label">Girl Votes</div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill boy-progress" id="boyProgress"></div>
+                <div class="progress-fill girl-progress" id="girlProgress"></div>
+            </div>
+            <div class="progress-labels">
+                <span class="boy-text" id="boyPercent">0%</span>
+                <span class="girl-text" id="girlPercent">0%</span>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with 💙 and 💗</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

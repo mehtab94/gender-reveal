@@ -1,0 +1,13 @@
+{
+  "name": "gender-reveal",
+  "version": "1.0.0",
+  "description": "A cute pink and blue gender reveal website for voting and name suggestions",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["gender-reveal", "voting", "baby"],
+  "author": "",
+  "license": "MIT"
+}
