@@ -91,7 +91,24 @@
                 <span class="boy-text" id="boyPercent">0%</span>
                 <span class="girl-text" id="girlPercent">0%</span>
             </div>
+            <button class="view-names-btn" id="viewNamesBtn">
+                <span>View Suggested Names</span>
+                <span class="btn-icon">📝</span>
+            </button>
         </section>
+
+        <!-- Names Modal -->
+        <div class="modal" id="namesModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Suggested Names</h2>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body" id="namesContainer">
+                    <p class="loading">Loading names...</p>
+                </div>
+            </div>
+        </div>
 
         <!-- Footer -->
         <footer class="footer">

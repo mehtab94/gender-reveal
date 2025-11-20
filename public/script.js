@@ -126,3 +126,58 @@ async function loadStats() {
 window.addEventListener('load', () => {
     loadStats();
 });
+
+// Modal functionality
+const modal = document.getElementById('namesModal');
+const viewNamesBtn = document.getElementById('viewNamesBtn');
+const closeModalBtn = document.getElementById('closeModal');
+const namesContainer = document.getElementById('namesContainer');
+
+// Open modal and load names
+viewNamesBtn.addEventListener('click', async () => {
+    modal.classList.add('show');
+    await loadNames();
+});
+
+// Close modal
+closeModalBtn.addEventListener('click', () => {
+    modal.classList.remove('show');
+});
+
+// Close modal when clicking outside
+modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+        modal.classList.remove('show');
+    }
+});
+
+// Load and display all suggested names
+async function loadNames() {
+    namesContainer.innerHTML = '<p class="loading">Loading names...</p>';
+    
+    try {
+        const response = await fetch('/api/stats');
+        if (!response.ok) {
+            throw new Error('Failed to load names');
+        }
+
+        const stats = await response.json();
+        const names = stats.allSuggestions || [];
+
+        if (names.length === 0) {
+            namesContainer.innerHTML = '<p class="no-names">No names have been suggested yet! 💭</p>';
+        } else {
+            // Remove duplicates and create name tags
+            const uniqueNames = [...new Set(names)];
+            const namesHTML = uniqueNames.map(name => 
+                `<div class="name-tag">${name}</div>`
+            ).join('');
+            
+            namesContainer.innerHTML = `<div class="names-list">${namesHTML}</div>`;
+        }
+    } catch (error) {
+        console.error('Error loading names:', error);
+        namesContainer.innerHTML = '<p class="no-names">Failed to load names. Please try again. 😢</p>';
+    }
+}
+
